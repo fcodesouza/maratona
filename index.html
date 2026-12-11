@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plano de Treino — 5 km → Maratona (42,195 km) João Pessoa 2027</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0c0c0e;
+      --surface-alt: #141418;
+      --border: #242429;
+      --text: #f4f4f6;
+      --text-muted: #9ca3af;
+      --accent-green: #10b981;
+      --accent-blue: #3b82f6;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-purple: #a855f7;
+      --accent-cyan: #06b6d4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, #09090b 0%, #121216 100%);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-green);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .meta-card {
+      background: #000000;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .alert-box {
+      background: rgba(245, 158, 11, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: #fde68a;
+    }
+
+    .alert-box strong {
+      color: #fbbf24;
+    }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2 span.num {
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th {
+      background: #141419;
+      color: #d1d5db;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #1c1c21;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Pills & Tags */
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .pill-r { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .pill-f { background: rgba(6, 182, 212, 0.16); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.35); }
+    .pill-t { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .pill-l { background: rgba(168, 85, 247, 0.18); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); }
+
+    /* Phase Badges */
+    .phase-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .phase-a { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .phase-b { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+    .phase-c { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+    .phase-d { background: rgba(6, 182, 212, 0.15); color: #22d3ee; }
+    .phase-e { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+    /* Phase Divider Rows in Weekly Table */
+    tr.phase-divider td {
+      background: #121217;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 9px 14px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr.phase-divider.pa td { color: #34d399; border-left: 4px solid #10b981; }
+    tr.phase-divider.pb td { color: #60a5fa; border-left: 4px solid #3b82f6; }
+    tr.phase-divider.pc td { color: #fbbf24; border-left: 4px solid #f59e0b; }
+    tr.phase-divider.pd td { color: #22d3ee; border-left: 4px solid #06b6d4; }
+    tr.phase-divider.pe td { color: #f87171; border-left: 4px solid #ef4444; }
+
+    /* Special Highlight Rows */
+    tr.row-race {
+      background: rgba(59, 130, 246, 0.08);
+    }
+    tr.row-half {
+      background: rgba(168, 85, 247, 0.1);
+    }
+    tr.row-peak {
+      background: rgba(245, 158, 11, 0.1);
+    }
+    tr.row-marathon {
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    /* Format Cards */
+    .formats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .format-card {
+      background: #000000;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .format-card strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+
+    /* Rules & Lists */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .rule-item {
+      background: #000000;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .rule-num {
+      background: #1f2937;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .strategy-list, .fallback-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .strategy-list li, .fallback-list li {
+      background: #000000;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+    }
+
+    .strategy-list li strong {
+      color: var(--accent-green);
+    }
+
+    .fallback-list li strong {
+      color: var(--accent-amber);
+    }
+
+    .km-badge {
+      font-weight: 700;
+      color: #ffffff;
+      background: #1c1c22;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .subtitle-note {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 1.45rem; }
+      section, header { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- CABEÇALHO -->
+    <header>
+      <span class="badge-top">Ciclo Completo · 35 Semanas</span>
+      <h1>Plano de Treino — 5 km → Maratona (42,195 km) João Pessoa 2027</h1>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span class="meta-label">Início do Plano</span>
+          <span class="meta-value">15/12/2026 (terça)</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Prova-Alvo</span>
+          <span class="meta-value">Maratona Int. da Cidade de JP — 15/08/2027 (dom)</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Ponto de Partida</span>
+          <span class="meta-value">5 km em 13/12/2026 · Circuito das Estações – Verão</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Frequência Semanal</span>
+          <span class="meta-value">3×/sem · Ter (técnico), Qui (fácil), Sáb (longão)</span>
+        </div>
+      </div>
+
+      <div class="alert-box">
+        ⚠️ <strong>Atenção à data oficial:</strong> Confirme no site da prova (<em>maratonainternacionaldejoaopessoa.com</em>). Edições recentes ocorreram no início de agosto (a de 2026 em 01–02/08; uma referência de agregador lista 08/08/2027). O taper foi desenhado com folga: se a data oficial cair em até uma semana antes/depois de 15/08, basta deslocar as semanas finais.
+      </div>
+    </header>
+
+    <!-- 1. COMO LER OS SÍMBOLOS -->
+    <section>
+      <h2><span class="num">1</span> Como ler os símbolos</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Símbolo</th>
+              <th>Tipo de treino</th>
+              <th>O que é</th>
+              <th>Ritmo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pill pill-r">R</span></td>
+              <td><strong>Rodagem fácil</strong></td>
+              <td>Base aeróbica, conversação completa</td>
+              <td>Leve (Z2)</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-f">F</span></td>
+              <td><strong>Fartlek</strong></td>
+              <td>Trocas leves de ritmo em terreno plano</td>
+              <td>Variação controlada</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-t">T</span></td>
+              <td><strong>Tiro / intervalo</strong></td>
+              <td>Séries estruturadas de ritmo forte com pausa</td>
+              <td>Médio–forte</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-l">L</span></td>
+              <td><strong>Longão</strong></td>
+              <td>Corrida longa de sábado, o coração do plano</td>
+              <td>Fácil, perto do ritmo de prova</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="formats-grid">
+        <div class="format-card">
+          <strong><span class="pill pill-f">F1</span> Início</strong>
+          8 × 1 min forte / 2 min fácil, dentro de uma rodagem curta.
+        </div>
+        <div class="format-card">
+          <strong><span class="pill pill-f">F</span> Meio</strong>
+          6 × 2 min forte / 2 min fácil.
+        </div>
+        <div class="format-card">
+          <strong><span class="pill pill-t">T1</span> Tiros curtos</strong>
+          4–6 × 3 min forte / 2 min de recuperação.
+        </div>
+        <div class="format-card">
+          <strong><span class="pill pill-t">T2</span> Tiros médios</strong>
+          3–4 × 5 min forte / 2:30–3 min recuperação.
+        </div>
+        <div class="format-card">
+          <strong><span class="pill pill-t">T3</span> Específico</strong>
+          4 × 1 km (ou 3 × 2 km) a ritmo de meia-maratona / ritmo-alvo de prova, com 3 min de recuperação.
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. REGRAS DE OURO -->
+    <section>
+      <h2><span class="num">2</span> Regras de ouro</h2>
+      <div class="rules-grid">
+        <div class="rule-item">
+          <div class="rule-num">1</div>
+          <div><strong>Ritmo fácil nos dias R e L:</strong> se não dá para conversar em frases completas, está rápido demais.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">2</div>
+          <div><strong>Progressão:</strong> o longão não cresce mais de ~10% por semana; semana de pico sempre é seguida de semana mais leve.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">3</div>
+          <div><strong>Força e recuperação:</strong> 2×/semana de força (perna e core) e 7–8h de sono; os outros dias da semana podem ser caminhada ou bicicleta leve.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">4</div>
+          <div><strong>Não há 4º treino de corrida:</strong> a velocidade vem do técnico (terça), a resistência do longão (sábado); a quinta só sustenta volume fácil.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">5</div>
+          <div><strong>Dorsal e estômago no longão:</strong> a partir de L ≥ 1h40 (W22 em diante), treine hidratação nos postos e 1 gel a cada 40–45 min — igual ao que vai usar na maratona.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">6</div>
+          <div><strong>Dor que não passa em 48h, ou dor nos joelhos/pé:</strong> reduza o volume e procure avaliação; o plano privilegia chegar inteiro no dia 15/08.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FASES -->
+    <section>
+      <h2><span class="num">3</span> Fases do ciclo</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fase</th>
+              <th>Semanas</th>
+              <th>Período</th>
+              <th>Objetivo</th>
+              <th>Longão máximo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="phase-badge phase-a">A. Base</span></td>
+              <td>W1–W8</td>
+              <td>15/12–06/02</td>
+              <td>Hábito, técnica leve, adaptar 3×/semana após os 5 km</td>
+              <td><strong>11 km</strong></td>
+            </tr>
+            <tr>
+              <td><span class="phase-badge phase-b">B. Desenvolvimento</span></td>
+              <td>W9–W18</td>
+              <td>09/02–17/04</td>
+              <td>Aeróbico, tiros curtos/médios, teste de 10 km e meia-maratona (21 km)</td>
+              <td><strong>17 km (treino) / 21 km (prova)</strong></td>
+            </tr>
+            <tr>
+              <td><span class="phase-badge phase-c">C. Pico</span></td>
+              <td>W19–W28</td>
+              <td>20/04–26/06</td>
+              <td>Força aeróbica, longões longos, simulação de maratona</td>
+              <td><strong>32 km</strong></td>
+            </tr>
+            <tr>
+              <td><span class="phase-badge phase-d">D. Taper</span></td>
+              <td>W29–W34</td>
+              <td>29/06–07/08</td>
+              <td>Cortar volume e preservar estímulo</td>
+              <td><strong>8 km</strong></td>
+            </tr>
+            <tr>
+              <td><span class="phase-badge phase-e">E. Semana da prova</span></td>
+              <td>W35</td>
+              <td>10–15/08</td>
+              <td>Ativação curta e <strong>42,195 km no domingo</strong></td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. QUADRO SEMANAL -->
+    <section>
+      <h2><span class="num">4</span> Quadro semanal (terça / quinta / sábado)</h2>
+      <p class="subtitle-note">Totais aproximados de km/semana já somam os três treinos; provas de domingo (10 km e 21 km) substituem o estímulo longo do fim de semana com descarga prévia no sábado e recuperação controlada na semana seguinte.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sem.</th>
+              <th>Data (ter–sáb)</th>
+              <th>Terça (técnico)</th>
+              <th>Quinta (rodagem)</th>
+              <th>Sábado (longão)</th>
+              <th>Total aprox.</th>
+              <th>Foco / observação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- FASE A -->
+            <tr class="phase-divider pa">
+              <td colspan="7">Fase A — Base (W1 a W8 · 15/12/2026 a 06/02/2027)</td>
+            </tr>
+            <tr>
+              <td><strong>W1</strong></td>
+              <td>15–19/12/26</td>
+              <td><span class="pill pill-f">F1</span> · 4 km</td>
+              <td><span class="pill pill-r">R</span> · 5 km</td>
+              <td><span class="pill pill-l">L</span> · 5 km</td>
+              <td><span class="km-badge">14 km</span></td>
+              <td>Retomada após os <strong>5 km do Circuito das Estações – Verão (13/12)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>W2</strong></td>
+              <td>22–26/12</td>
+              <td><span class="pill pill-f">F1</span> · 4 km</td>
+              <td><span class="pill pill-r">R</span> · 5 km</td>
+              <td><span class="pill pill-l">L</span> · 6 km</td>
+              <td><span class="km-badge">15 km</span></td>
+              <td>Consistência</td>
+            </tr>
+            <tr>
+              <td><strong>W3</strong></td>
+              <td>29/12–02/01</td>
+              <td><span class="pill pill-f">F1</span> · 5 km</td>
+              <td><span class="pill pill-r">R</span> · 5 km</td>
+              <td><span class="pill pill-l">L</span> · 7 km</td>
+              <td><span class="km-badge">17 km</span></td>
+              <td>Ano-novo: manter leve</td>
+            </tr>
+            <tr>
+              <td><strong>W4</strong></td>
+              <td>05–09/01</td>
+              <td><span class="pill pill-r">R</span> · 5 km</td>
+              <td><span class="pill pill-f">F1</span> · 5 km</td>
+              <td><span class="pill pill-l">L</span> · 8 km</td>
+              <td><span class="km-badge">18 km</span></td>
+              <td>Alternância técnico/fácil</td>
+            </tr>
+            <tr>
+              <td><strong>W5</strong></td>
+              <td>12–16/01</td>
+              <td><span class="pill pill-f">F1</span> · 5 km</td>
+              <td><span class="pill pill-r">R</span> · 6 km</td>
+              <td><span class="pill pill-l">L</span> · 8 km</td>
+              <td><span class="km-badge">19 km</span></td>
+              <td>Base em Z2</td>
+            </tr>
+            <tr>
+              <td><strong>W6</strong></td>
+              <td>19–23/01</td>
+              <td><span class="pill pill-r">R</span> · 6 km</td>
+              <td><span class="pill pill-f">F1</span> · 6 km</td>
+              <td><span class="pill pill-l">L</span> · 9 km</td>
+              <td><span class="km-badge">21 km</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>W7</strong></td>
+              <td>26–30/01</td>
+              <td><span class="pill pill-f">F1</span> · 6 km</td>
+              <td><span class="pill pill-r">R</span> · 6 km</td>
+              <td><span class="pill pill-l">L</span> · 10 km</td>
+              <td><span class="km-badge">22 km</span></td>
+              <td>Primeiro 10 km fácil</td>
+            </tr>
+            <tr>
+              <td><strong>W8</strong></td>
+              <td>02–06/02</td>
+              <td><span class="pill pill-r">R</span> · 6 km</td>
+              <td><span class="pill pill-f">F1</span> · 6 km</td>
+              <td><span class="pill pill-l">L</span> · 11 km</td>
+              <td><span class="km-badge">23 km</span></td>
+              <td>Fim da fase A</td>
+            </tr>
+
+            <!-- FASE B -->
+            <tr class="phase-divider pb">
+              <td colspan="7">Fase B — Desenvolvimento (W9 a W18 · 09/02 a 17/04/2027)</td>
+            </tr>
+            <tr>
+              <td><strong>W9</strong></td>
+              <td>09–13/02</td>
+              <td><span class="pill pill-t">T1</span> · 6 km</td>
+              <td><span class="pill pill-r">R</span> · 7 km</td>
+              <td><span class="pill pill-l">L</span> · 12 km</td>
+              <td><span class="km-badge">25 km</span></td>
+              <td>Início dos tiros</td>
+            </tr>
+            <tr>
+              <td><strong>W10</strong></td>
+              <td>16–20/02</td>
+              <td><span class="pill pill-f">F</span> · 7 km</td>
+              <td><span class="pill pill-r">R</span> · 7 km</td>
+              <td><span class="pill pill-l">L</span> · 13 km</td>
+              <td><span class="km-badge">27 km</span></td>
+              <td>Progressão antes da semana de prova</td>
+            </tr>
+            <tr>
+              <td><strong>W11</strong></td>
+              <td>23–27/02</td>
+              <td><span class="pill pill-t">T1</span> · 7 km</td>
+              <td><span class="pill pill-r">R</span> · 7 km</td>
+              <td><span class="pill pill-l">L</span> · 14 km</td>
+              <td><span class="km-badge">28 km</span></td>
+              <td>Consolidação aeróbica pré-10 km</td>
+            </tr>
+            <tr class="row-race">
+              <td><strong>W12</strong></td>
+              <td>02–06/03</td>
+              <td><span class="pill pill-f">F</span> · 6 km</td>
+              <td><span class="pill pill-r">R</span> · 6 km</td>
+              <td><span class="pill pill-r">R</span> · 4 km ativação</td>
+              <td><span class="km-badge">16 + 10 km</span></td>
+              <td>🏁 <strong>Dom 07/03: 2ª Meia Maratona do Recife (10 km)</strong> — prova-teste de ritmo</td>
+            </tr>
+            <tr>
+              <td><strong>W13</strong></td>
+              <td>09–13/03</td>
+              <td><span class="pill pill-r">R</span> · 6 km</td>
+              <td><span class="pill pill-f">F</span> · 7 km</td>
+              <td><span class="pill pill-l">L</span> · 14 km</td>
+              <td><span class="km-badge">27 km</span></td>
+              <td>Recuperação pós-prova + retomada de volume</td>
+            </tr>
+            <tr>
+              <td><strong>W14</strong></td>
+              <td>16–20/03</td>
+              <td><span class="pill pill-t">T2</span> · 8 km</td>
+              <td><span class="pill pill-r">R</span> · 8 km</td>
+              <td><span class="pill pill-l">L</span> · 15 km</td>
+              <td><span class="km-badge">31 km</span></td>
+              <td>Início dos tiros médios (T2)</td>
+            </tr>
+            <tr>
+              <td><strong>W15</strong></td>
+              <td>23–27/03</td>
+              <td><span class="pill pill-f">F</span> · 8 km</td>
+              <td><span class="pill pill-r">R</span> · 8 km</td>
+              <td><span class="pill pill-l">L</span> · 16 km</td>
+              <td><span class="km-badge">32 km</span></td>
+              <td>Construção para os 21 km</td>
+            </tr>
+            <tr>
+              <td><strong>W16</strong></td>
+              <td>30/03–03/04</td>
+              <td><span class="pill pill-t">T2</span> · 8 km</td>
+              <td><span class="pill pill-r">R</span> · 9 km</td>
+              <td><span class="pill pill-l">L</span> · 17 km</td>
+              <td><span class="km-badge">34 km</span></td>
+              <td>Maior longão antes da meia-maratona</td>
+            </tr>
+            <tr>
+              <td><strong>W17</strong></td>
+              <td>06–10/04</td>
+              <td><span class="pill pill-t">T3</span> · 8 km</td>
+              <td><span class="pill pill-r">R</span> · 8 km</td>
+              <td><span class="pill pill-l">L</span> · 12 km</td>
+              <td><span class="km-badge">28 km</span></td>
+              <td>Primeiro contato com T3 (ritmo de meia) + redução leve</td>
+            </tr>
+            <tr class="row-half">
+              <td><strong>W18</strong></td>
+              <td>13–17/04</td>
+              <td><span class="pill pill-f">F</span> · 6 km</td>
+              <td><span class="pill pill-r">R</span> · 6 km</td>
+              <td><span class="pill pill-r">R</span> · 4 km ativação</td>
+              <td><span class="km-badge">16 + 21,1 km</span></td>
+              <td>🏅 <strong>Dom 18/04: Maratona de João Pessoa (21 km)</strong> — teste de meio percurso</td>
+            </tr>
+
+            <!-- FASE C -->
+            <tr class="phase-divider pc">
+              <td colspan="7">Fase C — Pico (W19 a W28 · 20/04 a 26/06/2027)</td>
+            </tr>
+            <tr>
+              <td><strong>W19</strong></td>
+              <td>20–24/04</td>
+              <td><span class="pill pill-r">R</span> · 7 km</td>
+              <td><span class="pill pill-r">R</span> · 8 km</td>
+              <td><span class="pill pill-l">L</span> · 14 km</td>
+              <td><span class="km-badge">29 km</span></td>
+              <td>Semana regenerativa pós-21 km (sem tiros)</td>
+            </tr>
+            <tr>
+              <td><strong>W20</strong></td>
+              <td>27/04–01/05</td>
+              <td><span class="pill pill-t">T2</span> · 9 km</td>
+              <td><span class="pill pill-r">R</span> · 9 km</td>
+              <td><span class="pill pill-l">L</span> · 18 km</td>
+              <td><span class="km-badge">36 km</span></td>
+              <td>Retomada do volume de pico</td>
+            </tr>
+            <tr>
+              <td><strong>W21</strong></td>
+              <td>04–08/05</td>
+              <td><span class="pill pill-f">F</span> · 9 km</td>
+              <td><span class="pill pill-r">R</span> · 10 km</td>
+              <td><span class="pill pill-l">L</span> · 20 km</td>
+              <td><span class="km-badge">39 km</span></td>
+              <td>Consolidando 20 km em treino</td>
+            </tr>
+            <tr>
+              <td><strong>W22</strong></td>
+              <td>11–15/05</td>
+              <td><span class="pill pill-t">T3</span> · 10 km</td>
+              <td><span class="pill pill-r">R</span> · 10 km</td>
+              <td><span class="pill pill-l">L</span> · 22 km</td>
+              <td><span class="km-badge">42 km</span></td>
+              <td>⚡ <strong>Introduzir gel/hidratação no longão</strong></td>
+            </tr>
+            <tr>
+              <td><strong>W23</strong></td>
+              <td>18–22/05</td>
+              <td><span class="pill pill-f">F</span> · 10 km</td>
+              <td><span class="pill pill-r">R</span> · 10 km</td>
+              <td><span class="pill pill-l">L</span> · 24 km</td>
+              <td><span class="km-badge">44 km</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>W24</strong></td>
+              <td>25–29/05</td>
+              <td><span class="pill pill-t">T3</span> · 11 km</td>
+              <td><span class="pill pill-r">R</span> · 11 km</td>
+              <td><span class="pill pill-l">L</span> · 26 km</td>
+              <td><span class="km-badge">48 km</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>W25</strong></td>
+              <td>01–05/06</td>
+              <td><span class="pill pill-t">T3</span> · 11 km</td>
+              <td><span class="pill pill-r">R</span> · 11 km</td>
+              <td><span class="pill pill-l">L</span> · 28 km</td>
+              <td><span class="km-badge">50 km</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>W26</strong></td>
+              <td>08–12/06</td>
+              <td><span class="pill pill-f">F</span> · 10 km</td>
+              <td><span class="pill pill-r">R</span> · 10 km</td>
+              <td><span class="pill pill-l">L</span> · 22 km</td>
+              <td><span class="km-badge">42 km</span></td>
+              <td>Semana de descarga antes dos dois maiores longões</td>
+            </tr>
+            <tr>
+              <td><strong>W27</strong></td>
+              <td>15–19/06</td>
+              <td><span class="pill pill-t">T3</span> · 12 km</td>
+              <td><span class="pill pill-r">R</span> · 12 km</td>
+              <td><span class="pill pill-l">L</span> · 30 km</td>
+              <td><span class="km-badge">54 km</span></td>
+              <td>Simulação nutricional e ritmo</td>
+            </tr>
+            <tr class="row-peak">
+              <td><strong>W28</strong></td>
+              <td>22–26/06</td>
+              <td><span class="pill pill-t">T3</span> · 12 km</td>
+              <td><span class="pill pill-r">R</span> · 11 km</td>
+              <td><span class="pill pill-l">L</span> · <strong>32 km (PICO)</strong></td>
+              <td><span class="km-badge">55 km</span></td>
+              <td>🔥 Maior volume do plano; 20–30% no ritmo-alvo da maratona</td>
+            </tr>
+
+            <!-- FASE D -->
+            <tr class="phase-divider pd">
+              <td colspan="7">Fase D — Taper (W29 a W34 · 29/06 a 07/08/2027)</td>
+            </tr>
+            <tr>
+              <td><strong>W29</strong></td>
+              <td>29/06–03/07</td>
+              <td><span class="pill pill-f">F</span> · 11 km</td>
+              <td><span class="pill pill-r">R</span> · 11 km</td>
+              <td><span class="pill pill-l">L</span> · 28 km</td>
+              <td><span class="km-badge">50 km</span></td>
+              <td>Primeira queda de volume</td>
+            </tr>
+            <tr>
+              <td><strong>W30</strong></td>
+              <td>06–10/07</td>
+              <td><span class="pill pill-t">T2</span> · 10 km</td>
+              <td><span class="pill pill-r">R</span> · 10 km</td>
+              <td><span class="pill pill-l">L</span> · 24 km</td>
+              <td><span class="km-badge">44 km</span></td>
+              <td>Taper 1</td>
+            </tr>
+            <tr>
+              <td><strong>W31</strong></td>
+              <td>13–17/07</td>
+              <td><span class="pill pill-f">F</span> · 9 km</td>
+              <td><span class="pill pill-r">R</span> · 9 km</td>
+              <td><span class="pill pill-l">L</span> · 20 km</td>
+              <td><span class="km-badge">38 km</span></td>
+              <td>Taper 2; testar equipamento da prova no longão</td>
+            </tr>
+            <tr>
+              <td><strong>W32</strong></td>
+              <td>20–24/07</td>
+              <td><span class="pill pill-t">T1</span> · 8 km</td>
+              <td><span class="pill pill-r">R</span> · 8 km</td>
+              <td><span class="pill pill-l">L</span> · 16 km</td>
+              <td><span class="km-badge">32 km</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>W33</strong></td>
+              <td>27–31/07</td>
+              <td><span class="pill pill-f">F</span> · 7 km</td>
+              <td><span class="pill pill-r">R</span> · 7 km</td>
+              <td><span class="pill pill-l">L</span> · 12 km</td>
+              <td><span class="km-badge">26 km</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>W34</strong></td>
+              <td>03–07/08</td>
+              <td><span class="pill pill-t">T1</span> · 6 km</td>
+              <td><span class="pill pill-r">R</span> · 6 km</td>
+              <td><span class="pill pill-l">L</span> · 8 km</td>
+              <td><span class="km-badge">20 km</span></td>
+              <td>Últimos toques; revisar bolsa, número e regulamento</td>
+            </tr>
+
+            <!-- FASE E -->
+            <tr class="phase-divider pe">
+              <td colspan="7">Fase E — Semana da Prova (W35 · 10 a 15/08/2027)</td>
+            </tr>
+            <tr class="row-marathon">
+              <td><strong>W35</strong></td>
+              <td>10–14/08</td>
+              <td><span class="pill pill-r">R</span> · 5 km (2 km ritmo prova)</td>
+              <td><span class="pill pill-r">R</span> · 4 km fácil</td>
+              <td><span class="pill pill-r">R</span> · 3 km ativação (sex/sáb)</td>
+              <td><span class="km-badge">12 + 42,2 km</span></td>
+              <td>🏆 <strong>DOM 15/08: MARATONA INT. DA CIDADE DE JP — 42,195 km</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. ESTRATÉGIA DE DIA DE PROVA -->
+    <section>
+      <h2><span class="num">5</span> Estratégia de dia de prova (15/08/2027)</h2>
+      <ul class="strategy-list">
+        <li><strong>Saída conservadora:</strong> primeiros 10 km 10–15 s/km mais devagar que o ritmo-alvo; a orla de João Pessoa é plana e o entusiasmo da largada empurra demais no início.</li>
+        <li><strong>Ritmo:</strong> bloco central (15–35 km) no ritmo que você treinou nos longões de pico; só acelere nos últimos 5 km se estiver confortável.</li>
+        <li><strong>Hidratação e energia:</strong> hidratação em todos os postos de água da orla; gel a cada 40–45 min, já testados nos longões de W22–W28.</li>
+        <li><strong>Paradas curtas:</strong> 15–30 s por posto para repor líquido não quebram o ritmo.</li>
+        <li><strong>Equipamento:</strong> tênis já usado em pelo menos um longão ≥ 20 km; cadarço/número fixados; camiseta da prova usada antes (não estrear roupa nova); protetor solar e boné.</li>
+        <li><strong>Chegada:</strong> após cruzar a linha, caminhe 5–10 min, hidrate e coma em até 30–40 min; alongamento leve só no dia seguinte.</li>
+      </ul>
+    </section>
+
+    <!-- 6. MARCOS DE PROVA -->
+    <section>
+      <h2><span class="num">6</span> Marcos de prova do calendário</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Prova</th>
+              <th>Distância</th>
+              <th>Função no plano</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>13/12/2026</strong></td>
+              <td>Circuito das Estações – Verão</td>
+              <td><span class="km-badge">5 km</span></td>
+              <td>Ponto de partida pré-ciclo (antes da W1)</td>
+            </tr>
+            <tr class="row-race">
+              <td><strong>07/03/2027</strong></td>
+              <td>2ª Meia Maratona do Recife</td>
+              <td><span class="km-badge">10 km</span></td>
+              <td>Teste de ritmo de 10 km (W12)</td>
+            </tr>
+            <tr class="row-half">
+              <td><strong>18/04/2027</strong></td>
+              <td>Maratona de João Pessoa</td>
+              <td><span class="km-badge">21 km</span></td>
+              <td>Teste de meio percurso / meia-maratona (W18)</td>
+            </tr>
+            <tr class="row-marathon">
+              <td><strong>15/08/2027</strong></td>
+              <td>🏆 <strong>Maratona Internacional da Cidade de João Pessoa</strong></td>
+              <td><span class="km-badge">42,195 km</span></td>
+              <td>Objetivo final (W35)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. SE ALGUMA SEMANA FALHAR -->
+    <section>
+      <h2><span class="num">7</span> Se alguma semana falhar</h2>
+      <ul class="fallback-list">
+        <li><strong>Perdeu 1–2 treinos:</strong> repita a semana anterior (não pule volume).</li>
+        <li><strong>Duas semanas sem correr:</strong> volte uma fase e reconstrua 10 km a menos no longão.</li>
+        <li><strong>Calor/chuva forte na orla:</strong> troque o longão pela bicicleta/caminhada longa para preservar tempo em pé, sem acumular estresse articular.</li>
+      </ul>
+    </section>
+
+  </div>
+</body>
+</html>
